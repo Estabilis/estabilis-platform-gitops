@@ -15,6 +15,9 @@ metadata:
   name: default
   {{- include "estabilis.metadata" . | nindent 2 }}
 spec:
+  {{- with .Values.ec2NodeClass.amiFamily }}
+  amiFamily: {{ . }}
+  {{- end }}
   amiSelectorTerms:
     {{- toYaml .Values.ec2NodeClass.amiSelectorTerms | nindent 4 }}
   role: {{ required "nodeRole is required" .Values.nodeRole | quote }}

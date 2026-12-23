@@ -11,6 +11,17 @@ and the corresponding commit messages.
 
 ## [Unreleased]
 
+## [0.43.1] - 2026-12-23
+
+Patch release on the v0.43 line (branch `hotfix/v0.43.x`).
+
+### Added
+
+- `components/karpenter-resources`: optional `ec2NodeClass.amiFamily`. Karpenter
+  requires it when no `amiSelectorTerms` entry uses an `alias`, so without it an
+  AMI could not be pinned by name. Empty by default: the render is identical to
+  v0.43.0.
+
 ## [0.43.0] - 2026-08-11
 
 ### Fixed

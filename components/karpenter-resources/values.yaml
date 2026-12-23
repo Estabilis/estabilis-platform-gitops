@@ -19,6 +19,20 @@ nodeRole: ""
 discoveryTagKey: "estabilis.io/discovery"
 
 ec2NodeClass:
+  # Required by Karpenter when `amiSelectorTerms` has no `alias` entry, e.g.
+  # when pinning an AMI by name. Leave empty with an alias: the family comes
+  # from it.
+  #
+  # An alias, even a dated one (`al2023@v20261220`), resolves to the AMI built
+  # for the control plane's current Kubernetes version, so nodes launched after
+  # a control plane upgrade move to the new minor. To hold the minor, pin the
+  # full name:
+  #
+  #   amiFamily: AL2023
+  #   amiSelectorTerms:
+  #     - name: amazon-eks-node-al2023-x86_64-standard-1.35-v20261220
+  #       owner: amazon
+  amiFamily: ""
   amiSelectorTerms:
     - alias: al2023@latest
   blockDeviceMappings:
